@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10–15 讲 · 知识整合 | 智能程序设计（C语言）</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1f2937; --muted:#6b7280;
+    --accent:#2563eb; --accent-soft:#eff6ff;
+    --line:#e5e7eb; --warn:#b45309; --warn-soft:#fffbeb;
+    --ok:#047857; --ok-soft:#ecfdf5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:34px 20px 90px}
+  header{margin-bottom:22px}
+  header h1{font-size:29px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  header .sub{color:var(--muted);font-size:15px;margin:0}
+  .tags{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12.5px;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:3px 10px}
+  .howto{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin:18px 0 6px;font-size:14.5px;color:#374151}
+  .howto b{color:var(--ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  h2{font-size:19.5px;margin:0 0 2px;display:flex;gap:10px;align-items:baseline;line-height:1.4}
+  h2 .no{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+  .lead{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+  .key{background:var(--accent-soft);border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;padding:9px 14px;margin:0 0 14px;font-size:14.8px}
+  .key b{color:#1e40af}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin:5px 0}
+  ol.map{margin:6px 0 0;padding-left:22px}
+  ol.map li{margin:7px 0}
+  code{background:#f1f3f5;padding:1.5px 5px;border-radius:5px;
+    font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+    font-size:.9em;white-space:nowrap}
+  pre{background:#0f172a;color:#e2e8f0;padding:13px 16px;border-radius:10px;
+    overflow:auto;font-size:13px;line-height:1.62;margin:10px 0}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit;white-space:pre}
+  details.q{background:#fbfbfc;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14.8px}
+  details.q summary{cursor:pointer;font-weight:600;color:#1f2937;list-style:none}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::before{content:"小测 ";color:var(--accent);font-size:12px;
+    background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin-right:8px;
+    vertical-align:2px;letter-spacing:.05em}
+  details.q[open] summary{margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .ans{color:#374151}
+  .ans b{color:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:14.3px;margin:10px 0}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f9fafb;font-weight:600;font-size:13.5px;color:#4b5563}
+  tr:last-child td{border-bottom:none}
+  .warn{background:var(--warn-soft);border-left:3px solid var(--warn);
+    border-radius:0 8px 8px 0;padding:9px 14px;margin:10px 0;font-size:14.5px}
+  .src{margin:14px 0 0;font-size:12.5px;color:#9ca3af}
+  .src a{color:#9ca3af}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .toolbar{display:flex;justify-content:flex-end;gap:8px;margin:6px 0 0}
+  .toolbar button{font:inherit;font-size:13px;color:#374151;background:var(--card);
+    border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+  .toolbar button:hover{border-color:#c7d2fe;color:var(--accent)}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}section{padding:18px 16px}h1{font-size:24px}}
+  @media print{
+    body{background:#fff}
+    section{box-shadow:none;break-inside:avoid}
+    details.q{border-left-color:#999}
+    .toolbar{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>第 10–15 讲 · 知识整合</h1>
+  <p class="sub">指针 → 指针与数组 → 字符串 → 动态内存 → 结构体与链表 → 文件</p>
+  <div class="tags">
+    <span class="tag">第 10–15 讲 · 6 周内容</span>
+    <span class="tag">18 道小测</span>
+    <span class="tag">适合考前自测</span>
+  </div>
+</header>
+
+<div class="howto">
+  <b>怎么用：</b>每节先读「一句话」，再看要点，然后<b>合上答案做小测</b>；答不出就回到要点找那一行。
+  全部小测都能秒答，这 6 讲就过关了。
+</div>
+
+<section>
+  <h2><span class="no">全景</span>这 6 讲到底在解决什么问题</h2>
+  <p class="lead">记忆线索：<b>地址 → 一排变量 → 一串字符 → 临时借内存 → 打包 → 串起来 → 存下来</b></p>
+  <ol class="map">
+    <li><b>第 10 讲</b>　变量住在内存里，拿到地址（指针）才能直接改它 —— 于是有了传址调用。</li>
+    <li><b>第 11 讲</b>　一排同类变量就是数组；指针加 1，正好走到下一个元素。</li>
+    <li><b>第 12 讲</b>　字符数组末尾加个 <code>'\0'</code> 就是字符串；字符串函数只认首地址。</li>
+    <li><b>第 13 讲</b>　数组大小写死了 → 去堆上 <code>malloc</code>；多个字段 → 用结构体打包。</li>
+    <li><b>第 14 讲</b>　结构体再用 <code>next</code> 指针串起来就是链表；结果最后写进文件。</li>
+  </ol>
+  <p class="src">每一讲都是「上一讲不够用了」自然长出来的，不是孤立的知识点。</p>
+</section>
+
+<div class="toolbar"><button id="toggle">展开 / 收起全部答案</button></div>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2><span class="no">第 10 讲</span>地址与指针：给内存装上门牌号</h2>
+  <p class="lead">前 9 讲是「用变量算数」，从这里开始是「用地址管内存」。</p>
+
+  <div class="key">
+    <b>一句话：</b>内存是一排带门牌的字节格，<b>地址就是门牌号</b>；指针变量是一个普通变量，只是它存的值恰好是别人的门牌号。
+  </div>
+
+  <ul>
+    <li><code>int i = 42; int *p = &amp;i;</code>　<code>&amp;</code> 取地址，<code>*</code> 顺着地址进去（解引用）。</li>
+    <li><code>*p</code> 和 <code>i</code> 是<b>同一块内存</b>：读 <code>*p</code> 就是读 i，写 <code>*p = 7</code> 就是把 i 改成 7。所以 <code>*&amp;i</code> 就是 i，<code>&amp;*p</code> 就是 p。</li>
+    <li>声明陷阱：<code>int *p, q;</code> 里 <b>q 是 int，不是指针</b>；指针类型必须和所指对象匹配。</li>
+    <li>没初始化的指针叫<b>野指针</b>，对它 <code>*p</code> 是未定义行为（UB）：可能崩溃，也可能悄悄改坏别的变量。</li>
+    <li>打印地址用 <code>%p</code>，实参转成 <code>(void *)</code>。</li>
+  </ul>
+
+  <p><b>传址调用（本讲的核心用途）</b></p>
+  <ul>
+    <li>传值：函数拿到的是副本，改不动实参——所以第 8 讲的 <code>swap</code> 失败了。</li>
+    <li>传址：把地址传进去，函数里 <code>*a</code> 改的就是原变量。<code>swap(&amp;x, &amp;y)</code>，形参写 <code>int *a</code>。</li>
+    <li>要「返回多个结果」时，用指针参数带回：<code>split_time(total, &amp;h, &amp;m, &amp;s)</code>。</li>
+    <li><code>scanf</code> 要的是地址：<code>scanf("%d", &amp;i)</code>；若 p 已指向 i，也可写 <code>scanf("%d", p)</code>。</li>
+    <li><code>const int *p</code> 不能通过 p 改值；<code>int *const p</code> 不能改 p 的指向。</li>
+    <li><b>不要返回局部变量的地址</b>——函数一结束它就失效。</li>
+  </ul>
+
+  <details class="q">
+    <summary>下面的输出是什么？</summary>
+    <div class="ans"><code>int i = 42, *p = &amp;i; *p = 7; printf("%d", i);</code><br>
+    输出 <b>7</b>。写 <code>*p</code> 就是写 i，两者指向同一块内存。</div>
+  </details>
+  <details class="q">
+    <summary>这段错在哪？</summary>
+    <div class="ans"><code>int *p; *p = 1;</code><br>
+    p 没初始化，里面是垃圾地址（野指针），<b>*p 是未定义行为</b>。必须先 <code>p = &amp;某变量</code> 或 <code>p = malloc(...)</code>。</div>
+  </details>
+
+  <p class="src">对应讲义：10-1 指针基础（上） · 10-2 传址调用</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2><span class="no">第 11 讲</span>指针与数组：连号的房间</h2>
+  <p class="lead">数组是连号的一排房间，指针是「我现在站在第几号房」的小纸条。</p>
+
+  <div class="key">
+    <b>一句话：</b><code>a[i]</code> 只是 <code>*(a + i)</code> 的语法糖；<b>指针加 1，加的是一个元素的大小</b>，不是一个字节。
+  </div>
+
+  <ul>
+    <li><code>p + 3</code> 的地址加 <code>3 * sizeof(*p)</code> 字节（int 是 4 字节时，就是加 12 字节）。</li>
+    <li><code>p - q</code> 的结果是<b>相隔几个元素</b>，不是字节差；只有指向同一数组的指针相减才有意义，<code>p + q</code> 根本不合法。</li>
+    <li>数组名 <code>a</code> 等于 <code>&amp;a[0]</code>，但它是<b>地址常量，不是指针变量</b>：不能 <code>a++</code>，<code>sizeof(a)</code> 是整条数组的字节数。</li>
+    <li>数组做形参时 <code>int a[]</code> 与 <code>int *a</code> <b>完全等价</b>（退化成指针），所以函数里 <code>sizeof(a)</code> 是指针大小，必须另外传长度 n。</li>
+    <li>遍历写 <code>p &lt; a + n</code>；写成 <code>&lt;=</code> 会多走一步而越界。</li>
+    <li>二维：<code>a[i][j] == *(*(a + i) + j)</code>，<code>a[i]</code> 是「一整行」。行指针要写 <code>int (*p)[COLS]</code>；<code>int *p[COLS]</code> 是指针数组，两回事。<code>int **</code> 不能直接接二维数组。</li>
+  </ul>
+
+  <table>
+    <tr><th>写法</th><th>含义</th></tr>
+    <tr><td><code>*p++</code></td><td>先取 <code>*p</code>，再让 p 指向下一个（等价 <code>*(p++)</code>）</td></tr>
+    <tr><td><code>(*p)++</code></td><td>p 不动，把 p 所指的元素值加 1</td></tr>
+    <tr><td><code>*++p</code></td><td>p 先移到下一个，再取那里的值</td></tr>
+    <tr><td><code>++*p</code></td><td>先把所指元素加 1，再取它</td></tr>
+  </table>
+
+  <details class="q">
+    <summary>输出什么？</summary>
+    <div class="ans"><code>int a[3] = {1,2,3}, *p = a; printf("%d ", *p++); printf("%d", a[0]);</code><br>
+    <b>1 1</b>。<code>*p++</code> 取的是 a[0]（值 1），之后 p 移到 a[1]；a[0] 本身没被改。</div>
+  </details>
+  <details class="q">
+    <summary>函数里打印 sizeof 为什么不对？</summary>
+    <div class="ans"><code>void f(int a[]) { printf("%zu", sizeof(a)); }</code><br>
+    形参已退化成指针，64 位机器上输出 <b>8</b>（指针大小），不是数组大小。所以数组传参必须同时传元素个数。</div>
+  </details>
+
+  <p class="src">对应讲义：11-1 指针算术与 <code>*</code> / <code>++</code> · 11-2 数组名、数组实参、多维数组</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2><span class="no">第 12 讲</span>字符串：一串字符加一个句号</h2>
+  <p class="lead">C 没有专门的字符串类型，只有「以 <code>'\0'</code> 结尾的字符数组」。</p>
+
+  <div class="key">
+    <b>一句话：</b><code>'\0'</code> 是编码为 0 的「句号」，所有字符串函数都靠扫描到它才停下。
+  </div>
+
+  <ul>
+    <li><code>'\0'</code> 的值是 <b>0</b>，不是字符 <code>'0'</code>（那是 48）。</li>
+    <li><code>char s[] = "abc";</code> 是<b>数组</b>：占 4 字节（多一个 <code>\0</code>），内容可改。</li>
+    <li><code>char *p = "abc";</code> 指向<b>只读的字面量</b>：<code>p = "xyz"</code> 可以（改指向），<code>p[0] = 'A'</code> 是 UB（改内容）。</li>
+    <li><code>sizeof</code> 数字节，<code>strlen</code> 数字符（不含 <code>\0</code>）：<code>sizeof("abc")==4</code>，<code>strlen("abc")==3</code>；对指针 <code>sizeof(p)</code> 永远是 8。</li>
+    <li><code>char s[3] = "abc";</code> 放不下 <code>\0</code>，之后当字符串用就会越界（UB）。</li>
+    <li>库函数（需 <code>&lt;string.h&gt;</code>）：<code>strlen / strcpy / strcat / strcmp</code>。比较内容必须用 <code>strcmp(s1,s2) == 0</code>，<code>==</code> 比的是地址。strcpy/strcat 不检查空间，要自己保证够大。</li>
+    <li>读含空格的一行：<code>fgets(s, sizeof s, stdin)</code>（会把 <code>\n</code> 也读进来）。</li>
+    <li>指针数组 <code>char *names[] = {"Ann","Bob"};</code> 每个元素是一个指针；<code>char names[][10]</code> 是二维数组，每行 10 字节。</li>
+  </ul>
+
+  <details class="q">
+    <summary>三个值各是多少？</summary>
+    <div class="ans"><code>char s[] = "abc"; char *p = "abc";</code>　则 <code>sizeof(s)</code>=<b>4</b>，<code>sizeof(p)</code>=<b>8</b>，<code>strlen(p)</code>=<b>3</b>。</div>
+  </details>
+  <details class="q">
+    <summary><code>s[0]='A'</code> 和 <code>p[0]='A'</code> 哪个能改？</summary>
+    <div class="ans">前者<b>合法</b>（s 是自己的一份副本）；后者是<b>未定义行为</b>（字面量放在只读区，常直接崩）。</div>
+  </details>
+
+  <p class="src">对应讲义：12-1 字符数组与字符串库 · 12-2 指针数组（函数指针为选学）</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2><span class="no">第 13 讲</span>动态内存：去仓库借房间</h2>
+  <p class="lead">栈像学校统一发的课桌，下课自动收走；堆像仓库，按需借、用完必须自己还。</p>
+
+  <div class="key">
+    <b>一句话：</b>每个 <code>malloc</code> 都要有对应的 <code>free</code>；借来的房间<b>不还就是内存泄漏，还了还留着钥匙就是悬空指针</b>。
+  </div>
+
+  <ul>
+    <li>定长数组大小在编译期定死；<code>malloc</code> 在运行时按需申请，位于堆，活到 <code>free</code> 为止。</li>
+    <li><code>int *p = malloc(n * sizeof(int));</code>——n 个 int 要乘 sizeof；返回 <code>void *</code>，<b>失败返回 NULL</b>，内容不确定（不是 0）。</li>
+    <li><code>calloc</code> 会清零；<code>realloc</code> 扩容（可能搬家，旧内容保留）；<code>free</code> 归还。</li>
+    <li><code>free(NULL)</code> 安全；同一块只能 free 一次；free 后指针悬空，想防止再误用就先置 <code>NULL</code>。</li>
+    <li>三类 UB：忘记 free（泄漏）、free 后继续用（use-after-free）、free 不是 malloc 来的地址（比如局部数组）。</li>
+    <li>可以返回堆上的地址（调用者负责 free），<b>不能返回局部数组的地址</b>。</li>
+  </ul>
+
+  <details class="q">
+    <summary>循环里一直 <code>p = malloc(1000)</code> 却从不 free，会怎样？</summary>
+    <div class="ans"><b>内存泄漏</b>：进程占用持续上涨，最后 malloc 返回 NULL；机器不会自动回收。</div>
+  </details>
+  <details class="q">
+    <summary><code>free(p); printf("%d", *p);</code> 有什么问题？</summary>
+    <div class="ans">p 成了<b>悬空指针</b>，读它是 use-after-free，属于 UB（可能读到别人的数据或崩溃）。正确做法是 free 后 <code>p = NULL</code>。</div>
+  </details>
+
+  <p class="src">对应讲义：13-0 动态内存（malloc / free / 泄漏与悬空）</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2><span class="no">第 13 讲</span>结构体：把几张卡片订成一份档案</h2>
+  <p class="lead">当一条数据有多个属性（学号 + 姓名 + 成绩），就用结构体打包成一个整体。</p>
+
+  <div class="key">
+    <b>一句话：</b>结构体可以整体赋值，但<b>不能整体比较</b>；指针访问用 <code>-&gt;</code>，它等价于 <code>(*p).成员</code>。
+  </div>
+
+  <ul>
+    <li>定义后<b>分号不能丢</b>；<code>struct</code> 关键字不能省（除非 typedef 起了别名）。</li>
+    <li><code>a.x</code> 访问成员；<code>p-&gt;x</code> 等价于 <code>(*p).x</code>（括号必需，<code>.</code> 优先级高于 <code>*</code>）。</li>
+    <li><code>b = a</code> 合法：成员逐个拷贝（含成员数组）；<code>a == b</code> <b>编译错误</b>，要逐成员比较，字符串用 strcmp。</li>
+    <li>按值传参会复制整块，大结构体用 <code>const struct T *</code> 更省；想改就传指针。</li>
+    <li>内存对齐：成员间可能有填充，<code>sizeof(struct)</code> 可能大于成员之和。</li>
+    <li>枚举 <code>enum</code> 只是给整数起名字，本质仍是整数。</li>
+  </ul>
+
+  <details class="q">
+    <summary>这两句合法吗？</summary>
+    <div class="ans"><code>struct P { int x, y; } a = {1,2}, b; b = a;</code> —— <b>赋值合法</b>；<br>
+    但 <code>if (a == b)</code> <b>编译错误</b>，C 不支持结构体判等。</div>
+  </details>
+  <details class="q">
+    <summary>用指针 p 取 a.x，写出两种写法。</summary>
+    <div class="ans"><code>p-&gt;x</code> 和 <code>(*p).x</code>，完全等价。</div>
+  </details>
+
+  <p class="src">对应讲义：13-1 结构体（定义、初始化、<code>-&gt;</code>、传参、枚举）</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2><span class="no">第 13–14 讲</span>链表：每个房间放一张「下一个在哪」的纸条</h2>
+  <p class="lead">数组要提前定大小、中间插删要搬一排；链表按需建结点，插删只改指针。</p>
+
+  <div class="key">
+    <b>一句话：</b>链表操作的本质是<b>先连后断</b>——先把新关系接好，再断开旧关系，否则线索一丢，后面的结点就找不回来了。
+  </div>
+
+  <pre><code>struct node {
+    int value;
+    struct node *next;   /* 必须写 struct node *，node 只是标记 */
+};
+struct node *first = NULL;   /* 空链表 */</code></pre>
+
+  <ul>
+    <li>头插两句，<b>顺序不能反</b>：<code>new-&gt;next = first; first = new;</code></li>
+    <li>遍历：<code>for (p = first; p != NULL; p = p-&gt;next)</code>；到尾还取 next 就是解引用 NULL。</li>
+    <li>删除要同时拿住 <code>prev</code> 和 <code>cur</code>：<code>prev-&gt;next = cur-&gt;next; free(cur);</code></li>
+    <li><b>删头结点必须改头指针</b>；只在函数里改局部变量没用（要传 <code>&amp;first</code> 或返回新头）。</li>
+    <li>释放整条链：<b>先存 next，再 free 当前</b>，否则线索断掉、后面的结点泄漏。</li>
+    <li>有序插入要找到「第一个比它大的结点」，插在它前面。</li>
+    <li>反转用 prev / cur / next 三指针；约瑟夫环把尾结点的 next 指回头结点。</li>
+  </ul>
+
+  <details class="q">
+    <summary>头插写成 <code>first = new; new-&gt;next = first;</code> 会怎样？</summary>
+    <div class="ans">第一步就改了 first，原链表<b>全部丢失</b>；接着 <code>new-&gt;next</code> 指向自己，形成自环。正确顺序是先接后断。</div>
+  </details>
+  <details class="q">
+    <summary>删除时先 <code>free(cur)</code> 再 <code>prev-&gt;next = cur-&gt;next</code> 有什么问题？</summary>
+    <div class="ans">free 之后再读 <code>cur-&gt;next</code> 是 <b>use-after-free</b>，UB。必须先保存 next（或用它连好 prev），最后才 free。</div>
+  </details>
+
+  <p class="src">对应讲义：13-2 链表（一）建表 · 14 链表（二）插删 · 链表（三）综合</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2><span class="no">第 14 讲</span>文件：把结果写进笔记本</h2>
+  <p class="lead">程序结束、关机之后，变量全没了；写进文件的内容还在。</p>
+
+  <div class="key">
+    <b>一句话：</b><code>fopen</code> 必须检查 NULL，<code>fclose</code> 必须调用，判断读完没有<b>看读函数的返回值</b>，不要看 <code>feof</code>。
+  </div>
+
+  <ul>
+    <li><code>FILE *fp = fopen("in.txt", "r"); if (fp == NULL) { /* 处理错误 */ }</code></li>
+    <li>模式：<code>"r"</code> 读（文件必须存在）、<code>"w"</code> 写（<b>打开即清空</b>）、<code>"a"</code> 追加；加 <code>b</code> 是二进制。</li>
+    <li><code>fprintf / fscanf</code> 与 printf/scanf 用法相同，只是第一个参数是流。</li>
+    <li><code>fgets(buf, n, fp)</code> 最多读 n-1 个字符并保留换行；<code>fgetc</code> 返回 int，用 EOF 判断结束。</li>
+    <li>关闭：<code>fclose(fp)</code>，成功返回 0。</li>
+    <li>路径里的 <code>\</code> 要写成 <code>\\</code>，或者直接用 <code>/</code>。</li>
+  </ul>
+
+  <div class="warn">
+    <b>最常见的错：</b><code>while (!feof(fp)) { fgets(buf, n, fp); puts(buf); }</code>
+    —— feof 只有在<b>读失败之后</b>才变真，所以最后一行会被处理两次。
+  </div>
+
+  <details class="q">
+    <summary>用 <code>"w"</code> 打开一个已有文件会怎样？</summary>
+    <div class="ans">内容被<b>立刻清空</b>（长度变 0）。想保留原内容用 <code>"a"</code> 追加；只读用 <code>"r"</code>。</div>
+  </details>
+  <details class="q">
+    <summary>为什么上面的循环会多打印一次？</summary>
+    <div class="ans">读到最后一行后 feof 仍为假，循环再进一次；这次 fgets <b>失败</b>、buf 没变，puts 又把旧内容打了一遍。应改成 <code>while (fgets(buf, n, fp) != NULL)</code>。</div>
+  </details>
+
+  <p class="src">对应讲义：14-1 文件操作</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+  <h2><span class="no">第 14 讲</span>多文件与预处理（选学，看一遍即可）</h2>
+  <ul>
+    <li><code>#include</code> 是「把文件内容复制过来」；<code>#define</code> 是文本替换，行末不加分号。</li>
+    <li>带参宏每个参数和整体都要加括号，宏名与 <code>(</code> 之间不能有空格。</li>
+    <li><code>.h</code> 放声明（原型、类型、宏），<code>.c</code> 放定义；头文件用 <code>#ifndef / #define / #endif</code> 防重复包含。</li>
+    <li><code>static</code> 让名字只在本文件可见；<code>extern</code> 声明「别处有定义」。</li>
+    <li>makefile 里命令必须以 TAB 开头。</li>
+  </ul>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+  <h2><span class="no">速查</span>一张表记住高频坑</h2>
+  <table>
+    <tr><th>写法 / 现象</th><th>真正的原因</th></tr>
+    <tr><td><code>7 / 2</code> 得 3</td><td>整数除法，要 3.5 得写 <code>7.0 / 2</code></td></tr>
+    <tr><td><code>if (a = 1)</code> 永远真</td><td>赋值不是比较，应写 <code>==</code></td></tr>
+    <tr><td>函数改不动实参</td><td>值传递，要改就传地址</td></tr>
+    <tr><td><code>a[i]</code> 写 <code>i == n</code> 崩</td><td>下标只到 <code>n-1</code>，越界是 UB</td></tr>
+    <tr><td>两个字符串 <code>==</code> 判等失败</td><td>比的是地址，要用 <code>strcmp</code></td></tr>
+    <tr><td>以为 <code>int *p, q;</code> 里 q 也是指针</td><td><code>*</code> 只跟 p 走，q 是普通 int</td></tr>
+    <tr><td>free 后还访问</td><td>悬空指针，use-after-free</td></tr>
+    <tr><td>结构体 <code>==</code> 编译错</td><td>只能逐成员比较</td></tr>
+    <tr><td>链表删完少一截</td><td>先断了旧链，没保存 next</td></tr>
+    <tr><td><code>while (!feof)</code> 多读一次</td><td>feof 在读失败后才为真</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section>
+  <h2><span class="no">综合</span>四道动手题（写完再展开）</h2>
+  <p class="lead">每题 5 分钟，覆盖指针、数组、字符串、结构体、链表、文件六条主线。</p>
+
+  <details class="q">
+    <summary>1. 用指针写 <code>swap</code>，并说明为什么必须传地址。</summary>
+    <div class="ans">
+<pre><code>void swap(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
+/* 调用：swap(&amp;x, &amp;y); */</code></pre>
+传值只交换副本，函数返回就没了；传地址后 <code>*a</code> 直接改调用者的内存。</div>
+  </details>
+
+  <details class="q">
+    <summary>2. 用指针遍历数组，求最大值和它的下标。</summary>
+    <div class="ans">
+<pre><code>int max = a[0], idx = 0;
+for (int *p = a + 1; p &lt; a + n; p++)
+    if (*p &gt; max) { max = *p; idx = p - a; }</code></pre>
+<code>p - a</code> 直接得到元素个数差，比另开一个 i 更「指针味」。</div>
+  </details>
+
+  <details class="q">
+    <summary>3. 读入一行（可含空格），统计大写、小写、数字、其他字符各多少个。</summary>
+    <div class="ans">
+<pre><code>char s[128];
+int up = 0, low = 0, dig = 0, oth = 0;
+if (fgets(s, sizeof s, stdin))
+    for (char *p = s; *p != '\0'; p++) {
+        if (p[0] &gt;= 'A' &amp;&amp; p[0] &lt;= 'Z') up++;
+        else if (p[0] &gt;= 'a' &amp;&amp; p[0] &lt;= 'z') low++;
+        else if (p[0] &gt;= '0' &amp;&amp; p[0] &lt;= '9') dig++;
+        else if (p[0] != '\n') oth++;
+    }</code></pre>
+关键是 <code>*p != '\0'</code> 作为循环条件——这就是「靠句号停下」。</div>
+  </details>
+
+  <details class="q">
+    <summary>4. 删除链表中所有值为 x 的结点（含头结点）。</summary>
+    <div class="ans">
+<pre><code>while (first &amp;&amp; first-&gt;value == x) {   /* 先处理头部 */
+    struct node *t = first;
+    first = first-&gt;next;
+    free(t);
+}
+for (struct node *p = first; p &amp;&amp; p-&gt;next; ) {
+    if (p-&gt;next-&gt;value == x) {
+        struct node *t = p-&gt;next;
+        p-&gt;next = t-&gt;next;   /* 先连 */
+        free(t);             /* 后断 */
+    } else p = p-&gt;next;
+}</code></pre>
+两处要点：删头要改头指针；删中间要拿住前驱，且<b>先连后断</b>。</div>
+  </details>
+</section>
+
+<footer>
+  依据南京大学《智能程序设计（C语言）》第 10–15 讲课件整理 ·
+  <a href="https://yangyibiao.github.io/cpl/">课程主页</a>
+</footer>
+
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('toggle');
+  var opened = false;
+  btn.addEventListener('click', function () {
+    opened = !opened;
+    document.querySelectorAll('details.q').forEach(function (d) { d.open = opened; });
+    btn.textContent = opened ? '收起全部答案' : '展开 / 收起全部答案';
+  });
+})();
+</script>
+</body>
+</html>
